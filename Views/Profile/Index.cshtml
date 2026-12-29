@@ -1,0 +1,9 @@
+﻿@{
+    ViewData["Title"] = "Profile";
+}
+<form asp-action="Index" method="post" enctype="multipart/form-data" class="panel p-4" style="max-width:420px">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <label class="form-label">ជ្រើសរូបភាព</label>
+    <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-3" required />
+    <button class="btn btn-primary">រក្សាទុក</button>
+</form>

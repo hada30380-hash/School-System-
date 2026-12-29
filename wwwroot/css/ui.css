@@ -1,0 +1,92 @@
+﻿.panel {
+    box-shadow: 0 4px 18px rgba(31,27,58,.06);
+    transition: transform .2s, box-shadow .2s;
+}
+
+a.panel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(59,47,143,.18);
+}
+
+.menu-link {
+    transition: background .2s, transform .2s;
+}
+
+    .menu-link:hover {
+        transform: translateX(4px);
+    }
+
+.btn {
+    transition: transform .15s, background-color .2s;
+}
+
+    .btn:active {
+        transform: scale(.96);
+    }
+
+.table-info {
+    padding: 10px 16px;
+    color: #6b6785;
+    font-size: .9rem;
+}
+
+.show-pass {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: .9rem;
+}
+
+.preview {
+    display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+    .preview[hidden] {
+        display: none;
+    }
+
+.alert {
+    transition: opacity .4s;
+}
+
+    .alert.gone {
+        opacity: 0;
+    }
+
+.auth {
+    background: linear-gradient(135deg, #3b2f8f, #6d5ae6);
+}
+
+    .auth .card {
+        border: 0;
+        border-radius: 18px;
+    }
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.content > *, .auth .card {
+    animation: rise .4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

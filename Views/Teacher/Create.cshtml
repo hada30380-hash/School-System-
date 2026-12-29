@@ -1,0 +1,19 @@
+﻿@model Teacher
+@{
+    ViewData["Title"] = "បន្ថែម Teacher";
+}
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="panel p-4" style="max-width:640px">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label class="form-label">ឈ្មោះ</label><input asp-for="name" class="form-control" /><span asp-validation-for="name" class="text-danger"></span></div>
+    <div class="mb-3"><label class="form-label">ភេទ</label><select asp-for="gender" class="form-select"><option value="Male">Male</option><option value="Female">Female</option></select><span asp-validation-for="gender" class="text-danger"></span></div>
+    <div class="mb-3"><label class="form-label">date_of_birth</label><input asp-for="date_of_birth" class="form-control" /><span asp-validation-for="date_of_birth" class="text-danger"></span></div>
+    <div class="mb-3"><label class="form-label">ទូរស័ព្ទ</label><input asp-for="phone" class="form-control" /><span asp-validation-for="phone" class="text-danger"></span></div>
+    <div class="mb-3"><label class="form-label">Email</label><input asp-for="email" class="form-control" /><span asp-validation-for="email" class="text-danger"></span></div>
+    <div class="mb-3"><label class="form-label">រូបភាព</label><input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp" class="form-control" /></div>
+    <div class="mb-3"><label class="form-label">Department</label><select asp-for="department_id" asp-items="ViewBag.department_id" class="form-select"><option value="">-- ជ្រើសរើស --</option></select><span asp-validation-for="department_id" class="text-danger"></span></div>
+    <button class="btn btn-primary">រក្សាទុក</button>
+    <a asp-action="Index" class="btn btn-light">បោះបង់</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

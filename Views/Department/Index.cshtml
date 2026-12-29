@@ -1,0 +1,39 @@
+﻿@model List<Department>
+@{
+    ViewData["Title"] = "Department";
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+<div class="panel">
+    <div class="toolbar">
+        <form method="get" class="d-flex gap-2">
+            <input name="q" value="@ViewData["q"]" class="form-control" placeholder="ស្វែងរក" />
+            <button class="btn btn-outline-secondary">ស្វែងរក</button>
+        </form>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-primary">បន្ថែមថ្មី</a>
+        }
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <tr><th>ឈ្មោះ</th><th>ទីតាំង</th><th></th></tr>
+            @foreach (var x in Model)
+            {
+                <tr>
+                    <td>@x.department_name</td>
+                    <td>@x.office_location</td>
+                    <td class="text-end">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@x.department_id" class="btn btn-sm btn-outline-primary">កែប្រែ</a>
+                            <a asp-action="Delete" asp-route-id="@x.department_id" class="btn btn-sm btn-outline-danger">លុប</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+</div>

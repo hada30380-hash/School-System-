@@ -1,0 +1,9 @@
+﻿@model string
+@{
+    ViewData["Title"] = "បញ្ជាក់ការលុប";
+}
+<form asp-action="Delete" asp-route-id="@ViewContext.RouteData.Values["id"]" method="post" class="panel p-4" style="max-width:520px">
+    <p>តើអ្នកពិតជាចង់លុប <strong>@Model</strong> មែនទេ?</p>
+    <button class="btn btn-danger">លុប</button>
+    <a asp-action="Index" class="btn btn-light">បោះបង់</a>
+</form>

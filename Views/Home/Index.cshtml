@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+<div class="row g-3">
+    @foreach (var c in (Dictionary<string, int>)ViewBag.Counts)
+    {
+        <div class="col-sm-6 col-lg-4">
+            <a asp-controller="@c.Key" asp-action="Index" class="panel d-block p-4 text-decoration-none text-reset">
+                <div>@c.Key</div><div class="fs-1 fw-bold">@c.Value</div>
+            </a>
+        </div>
+    }
+</div>

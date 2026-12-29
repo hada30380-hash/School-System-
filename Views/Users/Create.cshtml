@@ -1,0 +1,16 @@
+﻿@model LoginViewModel
+@{
+    ViewData["Title"] = "បង្កើត User";
+}
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+<form asp-action="Create" method="post" class="panel p-4" style="max-width:420px">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <label class="form-label">Username</label>
+    <input asp-for="UserName" class="form-control mb-3" />
+    <label class="form-label">Password</label>
+    <input asp-for="Password" class="form-control mb-3" />
+    <button class="btn btn-primary">បង្កើត</button>
+</form>

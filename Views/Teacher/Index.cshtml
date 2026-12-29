@@ -1,0 +1,46 @@
+﻿@model List<Teacher>
+@{
+    ViewData["Title"] = "Teacher";
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+<div class="panel">
+    <div class="toolbar">
+        <form method="get" class="d-flex gap-2">
+            <input name="q" value="@ViewData["q"]" class="form-control" placeholder="ស្វែងរក" />
+            <button class="btn btn-outline-secondary">ស្វែងរក</button>
+        </form>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-action="Create" class="btn btn-primary">បន្ថែមថ្មី</a>
+        }
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <tr><th>រូបភាព</th><th>ឈ្មោះ</th><th>ភេទ</th><th>ទូរស័ព្ទ</th><th>Email</th><th>Department</th><th></th></tr>
+            @foreach (var x in Model)
+            {
+                <tr>
+                    <td>@if (x.image != null) {
+                        <img class="photo" src="~/images/teachers/@x.image" alt="" />
+                    }
+                </td>
+                <td>@x.name</td>
+                <td>@x.gender</td>
+                <td>@x.phone</td>
+                <td>@x.email</td>
+                <td>@x.Department?.department_name</td>
+                <td class="text-end">
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@x.teacher_id" class="btn btn-sm btn-outline-primary">កែប្រែ</a>
+                        <a asp-action="Delete" asp-route-id="@x.teacher_id" class="btn btn-sm btn-outline-danger">លុប</a>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+</div>
+</div>

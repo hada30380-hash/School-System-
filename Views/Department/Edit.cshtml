@@ -1,0 +1,15 @@
+﻿@model Department
+@{
+    ViewData["Title"] = "កែប្រែ Department";
+}
+<form asp-action="Edit" method="post" class="panel p-4" style="max-width:640px">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="department_id" />
+    <div class="mb-3"><label class="form-label">ឈ្មោះ</label><input asp-for="department_name" class="form-control" /><span asp-validation-for="department_name" class="text-danger"></span></div>
+    <div class="mb-3"><label class="form-label">ទីតាំង</label><input asp-for="office_location" class="form-control" /><span asp-validation-for="office_location" class="text-danger"></span></div>
+    <button class="btn btn-primary">រក្សាទុក</button>
+    <a asp-action="Index" class="btn btn-light">បោះបង់</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
